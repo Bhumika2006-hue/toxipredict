@@ -3,11 +3,13 @@
 import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup } from "firebase/auth";
 import { auth, googleProvider } from "@/lib/firebase";
-import { FlaskConical, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Logo } from "@/components/Logo";
 
 export default function LoginPage() {
   return (
@@ -70,15 +72,20 @@ function LoginContent() {
 
   return (
     <div className="flex min-h-screen">
-      <div className="hidden flex-1 flex-col justify-between bg-gradient-to-br from-gradient-start via-gradient-mid to-gradient-end p-12 lg:flex">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-            <FlaskConical className="h-4 w-4 text-primary-foreground" />
-          </div>
-          <span className="text-lg font-bold">ToxiPredict</span>
+      <div className="relative hidden flex-1 flex-col justify-between overflow-hidden p-12 lg:flex">
+        <Image
+          src="/images/notebook-texture.jpg"
+          alt="Research library shelving, evoking the ToxiPredict lab notebook"
+          fill
+          priority
+          className="object-cover duotone-ink"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+        <Link href="/" className="relative z-10">
+          <Logo />
         </Link>
-        <div className="max-w-md">
-          <h2 className="text-3xl font-bold leading-tight">
+        <div className="relative z-10 max-w-md">
+          <h2 className="font-serif text-3xl font-semibold leading-tight">
             Research-Grade Toxicological Profiling
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -86,7 +93,7 @@ function LoginContent() {
             Graph Neural Networks and explainable SHAP attributions.
           </p>
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p className="relative z-10 font-mono text-xs text-muted-foreground">
           Multi-Task GNN &middot; SHAP Explainability &middot; AI Toxicologist Agent
         </p>
       </div>
@@ -95,7 +102,7 @@ function LoginContent() {
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <h1 className="text-xl font-bold">{isRegister ? "Create Account" : "Sign In"}</h1>
+              <h1 className="font-serif text-xl font-semibold">{isRegister ? "Create Account" : "Sign In"}</h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 {isRegister ? "Register to start predicting" : "Welcome back"}
               </p>

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FlaskConical, LogOut, History, LayoutDashboard } from "lucide-react";
+import { LogOut, History, LayoutDashboard } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 
 export function Header() {
   const router = useRouter();
@@ -19,11 +20,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="flex h-14 items-center justify-between px-6">
-        <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-            <FlaskConical className="h-3.5 w-3.5 text-primary-foreground" />
-          </div>
-          <span className="text-base font-bold tracking-tight">ToxiPredict</span>
+        <Link href="/dashboard">
+          <Logo className="gap-2" wordmarkClassName="text-base" />
         </Link>
 
         <nav className="hidden items-center gap-1 sm:flex">

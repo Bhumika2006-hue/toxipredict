@@ -98,7 +98,7 @@ export default function DashboardPage() {
       <Header />
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <div className="mb-6">
-          <h1 className="text-lg font-bold">Toxicological Profiling</h1>
+          <h1 className="font-serif text-xl font-semibold">Toxicological Profiling</h1>
           <p className="text-sm text-muted-foreground">
             Enter a SMILES string to predict toxicity across 10 biological endpoints
           </p>

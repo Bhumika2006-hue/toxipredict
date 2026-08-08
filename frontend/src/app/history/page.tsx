@@ -63,7 +63,7 @@ export default function HistoryPage() {
       <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
         <div className="mb-6 flex items-center gap-2">
           <HistoryIcon className="h-5 w-5 text-primary" />
-          <h1 className="text-lg font-bold">Analysis History</h1>
+          <h1 className="font-serif text-xl font-semibold">Analysis History</h1>
         </div>
 
         {loading && (

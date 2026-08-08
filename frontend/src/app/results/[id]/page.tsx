@@ -129,7 +129,7 @@ export default function ResultDetailPage() {
           </Link>
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-lg font-bold">Analysis Detail</h1>
+              <h1 className="font-serif text-xl font-semibold">Analysis Detail</h1>
               <p className="font-mono mt-1 text-sm">{data.smiles}</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {new Date(data.created_at).toLocaleString()} &middot;{" "}
